@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Estilos Locais -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/artigos.css' %}">
+    
+    <!-- CDNs e Fontes Externas -->
+    <link href="https://fonts.googleapis.com/css2?family=Arimo&family=Inter&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <title>IFMaker: Artigos</title>
+</head>
+<body>
+
+<!-- BARRA FIXA / NAVEGAÇÃO -->
+<header>
+  <div class="div-gen">
+      <nav class="border-bottom fixed-top">
+          <navbar class="border-bottom nav-bar">
+              <a href="{% url 'home' %}">
+                <img class="logo" src="{% static 'images/testelogo.png' %}" height="100" alt="Logo IFMaker">
+              </a>
+
+              <ul class="links">
+                  <li><a href="{% url 'about' %}">SOBRE</a></li>
+                  <li><a href="{% url 'projetos' %}">PROJETOS</a></li>
+                  <li><a href="{% url 'cultura_maker' %}">CULTURA MAKER</a></li>
+                  <li><a href="{% url 'noticias' %}">NOTÍCIAS</a></li>
+                  <li><a href="{% url 'artigos' %}">ARTIGOS</a></li>
+              </ul>
+
+              <div class="btns">
+                <a href="{% url 'admin:index' %}" id="button_anchor">
+                  <button type="button" class="btn btn-outline-success botao-entrar">ENTRAR</button>
+                </a>
+                <button class="botao-pesquisa">
+                  <img src="{% static 'images/pesquisa-icon.png' %}" height="20" alt="Pesquisar">
+                </button>
+              </div>
+
+              <div class="toggle_btn"><i class="fa-solid fa-bars" style="color: #24ad46;"></i></div>
+          </navbar>
+      </nav>
+
+      <div class="dropdown_menu">
+          <li class="drop_menu"><a href="{% url 'about' %}">SOBRE</a></li>
+          <li class="drop_menu"><a href="{% url 'projetos' %}">PROJETOS</a></li>
+          <li class="drop_menu"><a href="{% url 'cultura_maker' %}">CULTURA MAKER</a></li> 
+          <li class="drop_menu"><a href="{% url 'noticias' %}">NOTÍCIAS</a></li>
+          <li class="drop_menu"><a href="{% url 'artigos' %}">ARTIGOS</a></li>
+      </div>
+  </div>
+</header>
+
+<!-- TÍTULO DA PÁGINA (Ajustado com prioridade de cor e estrutura idêntica a Cultura Maker) -->
+<section class="title">
+    <div class="header">
+        <img id="img_header" style="margin-left: 0%;" src="{% static 'images/capa(hq).jpg' %}" height="390" alt="Capa Artigos">
+        <h2 id="artigos-titulo" style="color: white !important;" class="titles">ARTIGOS</h2>
+    </div>
+</section>
+
+<!-- SEÇÃO DE CONTEÚDO DE ARTIGOS -->
+<section class="main-text container my-5">
+    <div class="row text-center">
+        <div class="col-12">
+            <h3>Publicações Científicas e Acadêmicas</h3>
+            <p class="text-muted">Em breve listaremos aqui os artigos e trabalhos acadêmicos publicados pelos projetos e pesquisadores do IFMaker.</p>
+        </div>
+    </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer class="footer_rodape">
+    <div class="rodape">
+      <div class="rodape_logo">
+        <img src="{% static 'images/logo.png' %}" class="logo_footer" alt="Logo Footer">
+        <br>
+        <p class="rodape_logo_texto">Um espaço voltado à criatividade, ao aprendizado, à inovação e tecnologia no IFAM-CMC.</p>
+        <div class="footer_redes">
+          <a href="https://www.facebook.com/profile.php?id=100088461332468">
+            <i class="fa-brands fa-facebook redes_icon" style="color: #2a9b39;"></i>
+          </a>
+          <a href="https://twitter.com/ifmaker_ifam?s=11">
+            <i class="fa-brands fa-twitter redes_icon" style="color: #2a9b39;"></i>
+          </a>
+          <a href="https://www.instagram.com/ifmaker.ifam.cmc/">
+            <i class="fa-brands fa-instagram redes_icon" style="color: #2a9b39;"></i>
+          </a>
+          <a href="https://www.tiktok.com/@ifmaker.ifam.cmc?_t=8dfLYchprOA&_r=1">
+            <i class="fa-brands fa-tiktok redes_icon" style="color: #2a9b39;"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer_menu">
+          <h3 class="footer_menu_h3">Menu</h3>
+          <a class="footer_menu_links" href="{% url 'about' %}">SOBRE</a>
+          <a class="footer_menu_links" href="{% url 'cultura_maker' %}">CULTURA MAKER</a>
+          <a class="footer_menu_links" href="{% url 'projetos' %}">PROJETOS</a>
+          <a class="footer_menu_links_inativos" href="{% url 'noticias' %}">NOTÍCIAS</a>
+          <a class="footer_menu_links_inativos" href="{% url 'artigos' %}">ARTIGOS</a>
+      </div>
+
+      <div class="footer_contato">
+        <h3 class="footer_menu_h3">Contato</h3>
+        <div class="footer_horizontal">
+          <h4 class="footer_contato-titulo">E-mail:</h4>
+          <p class="footer_contato-texto">ifmaker.cmc@ifam.edu.br</p>
+        </div>
+        <div class="footer_horizontal">
+          <h4 class="footer_contato-titulo">Telefone:</h4>
+          <p class="footer_contato-texto">+55 (92) 3621-2700</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="wrapper">
+          <p>©️2023 Instituto Federal do Amazonas. Todos os direitos reservados. Política de Privacidade | Av. 7 de Setembro, 1975 - Centro. Manaus - Amazonas/AM - Brasil. CEP 69020-120</p>
+      </div>
+    </div>
+</footer>
+
+<!-- SCRIPT JAVASCRIPT -->
+<script src="{% static 'js/navbar.js' %}"></script>
+
+</body>
+</html>

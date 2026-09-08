@@ -1,0 +1,552 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Estilo Local -->
+    <link rel="stylesheet" href="{% static 'css/about_us.css' %}">
+    
+    <!-- Fontes e CDNs Externas -->
+    <link href="https://fonts.googleapis.com/css2?family=Arimo&family=Inter&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">  
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital@0;1&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <title>IFMaker: Sobre nós</title>
+</head>
+<body>
+    <!-- Barra de Navegação -->
+    <header>
+      <div class="div-gen">
+          <nav class="border-bottom fixed-top">
+              <navbar class="border-bottom nav-bar">
+                <a href="{% url 'home' %}">
+                  <img class="logo" src="{% static 'images/testelogo.png' %}" height="100" alt="Logo IFMaker">
+                </a>
+    
+              <ul class="links">
+                  <li><a href="{% url 'about' %}">SOBRE</a></li>
+                  <li><a href="{% url 'projetos' %}">PROJETOS</a></li>
+                  <li><a href="{% url 'cultura_maker' %}">CULTURA MAKER</a></li>
+                  <li><a href="{% url 'noticias' %}">NOTÍCIAS</a></li>
+                  <li><a href="{% url 'artigos' %}">ARTIGOS</a></li>
+              </ul>
+    
+              <div class="btns">
+                <a href="{% url 'admin:index' %}" id="button_anchor"><button type="button" class="btn btn-outline-success botao-entrar">ENTRAR</button></a>
+                <button class="botao-pesquisa"><img src="{% static 'images/pesquisa-icon.png' %}" height="20" alt="Pesquisa"></button>
+              </div>
+    
+              <div class="toggle_btn"><i class="fa-solid fa-bars" style="color: #24ad46;"></i></div>
+              </navbar>
+          </nav>
+      </div>
+
+      <div class="dropdown_menu">
+          <li class="drop_menu"><a href="{% url 'about' %}">SOBRE</a></li>
+          <li class="drop_menu"><a href="{% url 'projetos' %}">PROJETOS</a></li>
+          <li class="drop_menu"><a href="{% url 'cultura_maker' %}">CULTURA MAKER</a></li> 
+          <li class="drop_menu"><a href="{% url 'noticias' %}">NOTÍCIAS</a></li>
+          <li class="drop_menu"><a href="{% url 'artigos' %}">ARTIGOS</a></li>
+      </div>
+    </header>
+
+    <!-- Cabeçalho / Título -->
+    <section class="title">
+        <div class="header">
+            <img id="img_header" style="margin-left: 0%;" src="{% static 'images/capa(hq).jpg' %}" height="390" alt="Capa Laboratório">
+            <h2 id="sobre-titulo" style="color: white" class="titles">SOBRE O LABORATÓRIO</h2>
+        </div>
+    </section>
+
+    <!-- Texto Principal -->
+    <section class="main-text">
+        <div id="sobre-main-text-div">
+          <p class="sobre-main-text">O Laboratório IFMaker do IFAM CMC (Campus Manaus Centro) foi inaugurado em 4 de setembro de 2021. 
+          Ele busca integrar alunos, professores e a comunidade em geral para atender às demandas atuais dos 
+          setores de atividade humana por meio de projetos de ensino, pesquisas e extensão que envolvam a Cultura Maker.</p>
+          <p class="sobre-main-text">O espaço possibilita a construção de protótipos, modelos e produtos por meio dos conceitos de
+          Aprendizagem Baseada em Projetos (Project Based Learning-PBL) e Aprender Fazendo (Learning By Doing). 
+          Aqui é estimulado uma aprendizagem multidisciplinar, onde os alunos são os protagonistas na construção de ideias inovadoras.</p>
+          <p class="sobre-main-text"> Os estudantes possuem o acesso aos diversos equipamentos fornecidos pelo laboratório, o que possibilita a desenvolver a sua criatividade, pensamento crítico, o trabalho em equipe e o despertar do espírito empreendedor. </p>
+        </div>
+    </section>
+        
+    <!-- Equipe Gestora -->
+    <section id="gestao">
+      <div class="colaboradores">
+        <div id="title-gestao">
+            <div>
+              <h2 class="text-gest">Equipe Gestora</h2>
+            </div>
+            <br>
+            <div>
+              <p class="text-title">A equipe gestora do laboratório IFMaker é composta por diversos profissionais com qualificações multidisciplinares.</p>
+          </div>
+        </div>
+
+        <div class="colaboradores-grid">
+           <!-- Cards da Gestão -->
+           <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/imagens-proj/portalifmaker/antonio2-ft.png' %}" class="card-img-top" alt="Coordenador Antônio Júnior">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Coordenador Antônio Júnior</h5>
+                <p class="card-text card-texto"></p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/cristianepereira1.png' %}" class="card-img-top" alt="Coordenadora Cristine Aguiar">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Coordenadora Cristine Aguiar</h5>
+                <p class="card-text card-texto"></p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/albertoqueirogaof.png' %}" class="card-img-top" alt="Alberto Queiroga">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Alberto Queiroga</h5>
+                <p class="card-text card-texto">Mestre em Engenharia de Produção</p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/analucia1.png' %}" class="card-img-top" alt="Ana Lúcia Mendes">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Ana Lúcia Mendes</h5>
+                <p class="card-text card-texto">Doutora em Química</p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/banjaminbatista1.png' %}" class="card-img-top" alt="Benjamin Batista">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Benjamin Batista</h5>
+                <p class="card-text card-texto">Mestre em Ciência e Engenharia de Materiais</p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/elsonsadalla1.png' %}" class="card-img-top" alt="Elson Sadalla">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Elson Sadalla</h5>
+                <p class="card-text card-texto">Doutor em Biotecnologia</p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/fernandatunes1.png' %}" class="card-img-top" alt="Fernanda Villani">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Fernanda Villani</h5>
+                <p class="card-text card-texto">Doutora em Ciências de Florestas Tropicais</p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/fernandoalves (2).png' %}" class="card-img-top" alt="Fernando Alves">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Fernando Alves</h5>
+                <p class="card-text card-texto">Mestre em Economia</p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/gleydison.png' %}" class="card-img-top" alt="Gleydson de Souza">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Gleydson de Souza</h5>
+                <p class="card-text card-texto">Mestre em Economia</p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/julianamesquita.png' %}" class="card-img-top" alt="Juliana Mesquita">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Juliana Mesquita</h5>
+                <p class="card-text card-texto">Doutora em Odontologia</p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/juandellosso.png' %}" class="card-img-top" alt="Juan Dell'Oso">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Juan Dell'Oso</h5>
+                <p class="card-text card-texto">Mestre em Informática</p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/luyara.png' %}" class="card-img-top" alt="Luyara Cavalcante">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Luyara Cavalcante</h5>
+                <p class="card-text card-texto">Mestre em Ciência e Engenharia de Materiais</p>
+            </div>
+          </div>
+
+          <div class="card" style="width: 13rem;">
+            <img src="{% static 'images/colaboradores/marceloduarte.png' %}" class="card-img-top" style="height: 300px;" alt="Marcelo Duarte">
+            <div class="card-img-overlay">
+                <h5 class="card-title card-titulo">Marcelo Duarte</h5>
+                <p class="card-text card-texto">Profissional em Pedagogia e Psicopedagogia</p>
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- Objetivos -->
+    <section class="objetivos-section">
+        <div class="objetivos">
+          <div class="objetivos-titulo">
+            <h2 class="objetivos-h2">No IFMaker, os principais objetivos são:</h2>
+          </div>
+
+          <div class="objetivos-grid">
+              <div class="card card-objetivos">
+                <div class="card-body">
+                  <h2 class="card-title card-objetivos-titulo">CAPACITAÇÃO</h2>
+                  <p class="card-text card-objetivos-texto">Preparar os alunos para uma nova realidade profissional, envolvendo equipes multiprofissionais e interação com diferentes tecnologias, estimulando a aprendizagem criativa.</p>
+                </div>
+              </div>
+
+              <div class="card card-objetivos" id="card_extra">
+                <div class="card-body">
+                  <h2 class="card-title card-objetivos-titulo">TRABALHO EM EQUIPE</h2>
+                  <p class="card-text card-objetivos-texto">Estimular a combinatividade dos alunos por meio da provocação e da persistência criativa, trabalhando a inteligência inter e intrapessoal, gerando profissionais inovadores.</p>
+                </div>
+              </div>
+
+              <div class="card card-objetivos">
+                <div class="card-body">
+                  <h2 class="card-title card-objetivos-titulo">DESENVOLVIMENTO</h2>
+                  <p class="card-text card-objetivos-texto">Desenvolver as habilidades e as competências de inovação, incentivando o aluno a construir soluções criativas, potencializando seu espírito empreendedor.</p>
+                </div>
+              </div>
+
+              <div class="card card-objetivos">
+                <div class="card-body">
+                  <h2 class="card-title card-objetivos-titulo">INCENTIVO</h2>
+                  <p class="card-text card-objetivos-texto">Incentivar os professores a aplicar a Aprendizagem Baseada em Projetos e Aprender Fazendo em suas disciplinas e projetos, integrando o ensino, a pesquisa e a extensão.</p>
+                </div>
+              </div>
+
+              <div class="card card-objetivos">
+                <div class="card-body">
+                  <h2 class="card-title card-objetivos-titulo">CRIATIVIDADE</h2>
+                  <p class="card-text card-objetivos-texto">Capacitar os alunos a aprender e criar, ajudando-os a seguir um processo de design aberto, dando oportunidades, inflamando o entusiasmo do aluno e o ajudando a crescer profissionalmente.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-objetivos card-last">
+              <div class="card-body">
+                <h2 class="card-title card-objetivos-titulo">TRABALHO EM EQUIPE</h2>
+                <p class="card-text card-objetivos-texto">Estimular a combinatividade dos alunos por meio da provocação e da persistência criativa, trabalhando a inteligência inter e intrapessoal, gerando profissionais inovadores.</p>
+              </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nossos Equipamentos -->
+    <section>
+        <div class="equipamentos">
+          <div class="equipamentos-titulo">
+            <h2 class="equipamentos-h2">NOSSOS EQUIPAMENTOS</h2>
+            <p><i class="equipamentos-subtitulo">Veja os equipamentos disponíveis no laboratório para o desenvolvimento dos projetos</i></p>
+          </div>
+    
+          <div class="equipamento-grid">
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/caneta3d.jpg' %}" alt="Caneta 3D">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Caneta 3D</h4>
+                  <p class="equipamento-card-descricao">10 unidades</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/furadeiradebancada04.jpg' %}" alt="Furadeira de bancada">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Furadeira de bancada</h4>
+                  <p class="equipamento-card-descricao">1 unidade</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/impressorapequen.png' %}" alt="Impressora 3D pequeno porte">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Impressora 3D de pequeno porte</h4>
+                  <p class="equipamento-card-descricao">7 unidades</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/impressoramedia.png' %}" alt="Impressora 3D médio porte">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Impressora 3D de médio porte</h4>
+                  <p class="equipamento-card-descricao">2 unidades</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/impressoragrande.png' %}" alt="Impressora 3D grande porte">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Impressora 3D de grande porte</h4>
+                  <p class="equipamento-card-descricao">1 unidade</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/arduino3.jpg' %}" alt="Kit Arduino">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Kit Arduino</h4>
+                  <p class="equipamento-card-descricao">10 unidades</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/kitferramentas1.jpg' %}" alt="Kit Ferramentas">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Kit ferramentas</h4>
+                  <p class="equipamento-card-descricao">3 unidades</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/robolego2.jpg' %}" alt="Kit Lego">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Kit Lego</h4>
+                  <p class="equipamento-card-descricao">5 unidades</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/equipamento-lixadeira-orbital.png' %}" alt="Lixadeira roto orbital">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Lixadeira roto orbital</h4>
+                  <p class="equipamento-card-descricao">1 unidade</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/maquinalaser-amarela.jpg' %}" alt="Máquina CNC laser">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Máquina CNC laser</h4>
+                  <p class="equipamento-card-descricao">1 unidade</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/morsadebancad.png' %}" alt="Morsa de bancada">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Morsa de bancada</h4>
+                  <p class="equipamento-card-descricao">1 unidade</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/note.png' %}" alt="Notebook">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Notebook</h4>
+                  <p class="equipamento-card-descricao">10 unidades</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/parafusadeira.png' %}" alt="Parafusadeira">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Parafusadeira</h4>
+                  <p class="equipamento-card-descricao">3 unidades</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/plotterdecorte.png' %}" alt="Plotter de corte vinil">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Plotter de corte vinil</h4>
+                  <p class="equipamento-card-descricao">1 unidade</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/projetor.png' %}" alt="Projetor multimídia">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Projetor multimídia</h4>
+                  <p class="equipamento-card-descricao">1 unidade</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/scanner3d.png' %}" alt="Scanner 3D">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Scanner 3D</h4>
+                  <p class="equipamento-card-descricao">1 unidade</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/serracircular.png' %}" alt="Serra circular">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Serra circular</h4>
+                  <p class="equipamento-card-descricao">1 unidade</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/serraticotico2.jpg' %}" alt="Serra tico tico">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">Serra tico tico</h4>
+                  <p class="equipamento-card-descricao">1 unidade</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card equipamento-card">
+              <div class="equipamneto-card-content">
+                <div class="equipamentos-img-div">
+                  <img class="equipamentos-img" src="{% static 'images/equipamento/smart_tv.png' %}" alt="Smart TV">
+                </div>
+                <div class="equipamento-card-texto">
+                  <h4 class="equipamento-card-titulo">SmartTV</h4>
+                  <p class="equipamento-card-descricao">1 unidade</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer_rodape">
+    <div class="rodape">
+      
+      <div class="rodape_logo">
+        <img src="{% static 'images/logo.png' %}" class="logo_footer" alt="Logo Footer">
+        <br>
+        <p class="rodape_logo_texto">Um espaço voltado à criatividade, ao aprendizado, à inovação e tecnologia no IFAM-CMC.</p>
+        <div class="footer_redes">
+          <a href="https://www.facebook.com/profile.php?id=100088461332468">
+            <i class="fa-brands fa-facebook redes_icon" style="color: #2a9b39;"></i>
+          </a>
+          <a href="https://twitter.com/ifmaker_ifam?s=11">
+            <i class="fa-brands fa-twitter redes_icon" style="color: #2a9b39;"></i>
+          </a>
+          <a href="https://www.instagram.com/ifmaker.ifam.cmc/">
+            <i class="fa-brands fa-instagram redes_icon" style="color: #2a9b39;"></i>
+          </a>
+          <a href="https://www.tiktok.com/@ifmaker.ifam.cmc?_t=8dfLYchprOA&_r=1">
+            <i class="fa-brands fa-tiktok redes_icon" style="color: #2a9b39;"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer_menu">
+          <h3 class="footer_menu_h3">Menu</h3>
+          <a class="footer_menu_links" href="{% url 'about' %}">SOBRE</a>
+          <a class="footer_menu_links" href="{% url 'cultura_maker' %}">CULTURA MAKER</a>
+          <a class="footer_menu_links" href="{% url 'projetos' %}">PROJETOS</a>
+          <a class="footer_menu_links_inativos" href="{% url 'noticias' %}">NOTÍCIAS</a>
+          <a class="footer_menu_links_inativos" href="{% url 'artigos' %}">ARTIGOS</a>
+      </div>
+
+      <div class="footer_contato">
+        <h3 class="footer_menu_h3">Contato</h3>
+        <div class="footer_horizontal">
+          <h4 class="footer_contato-titulo">E-mail:</h4>
+          <p class="footer_contato-texto">ifmaker.cmc@ifam.edu.br</p>
+        </div>
+        <div class="footer_horizontal">
+          <h4 class="footer_contato-titulo">Telefone:</h4>
+          <p class="footer_contato-texto">+55 (92) 3621-2700</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="wrapper">
+          <p>©️2023 Instituto Federal do Amazonas. Todos os direitos reservados. Política de Privacidade | Av. 7 de Setembro, 1975 - Centro. Manaus - Amazonas/AM - Brasil. CEP 69020-120</p>
+      </div>
+    </div>
+    </footer>
+
+    <!-- Script JavaScript -->
+    <script src="{% static 'js/navbar.js' %}"></script>
+</body>
+</html>

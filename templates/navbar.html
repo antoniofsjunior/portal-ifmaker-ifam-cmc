@@ -1,0 +1,43 @@
+{% load static %}
+<header>
+  <div class="div-gen">
+      <nav class="border-bottom fixed-top">
+          <navbar class="border-bottom nav-bar">
+
+          <a href="{% url 'home' %}">
+            <img class="logo" src="{% static 'images/testelogo.png' %}" height="100" alt="Logo IFMaker">
+          </a>
+
+          <ul class="links">
+              <li><a href="{% url 'about' %}">SOBRE</a></li>
+              <li><a href="{% url 'projetos' %}">PROJETOS</a></li>
+              <li><a href="{% url 'cultura_maker' %}">CULTURA MAKER</a></li>
+              <li><a href="{% url 'noticias' %}">NOTÍCIAS</a></li>
+              <li><a href="{% url 'artigos' %}">ARTIGOS</a></li>
+          </ul>
+
+          <div class="btns">
+            <a href="{% url 'admin:index' %}" id="button_anchor">
+              <button type="button" class="btn btn-outline-success botao-entrar">ENTRAR</button>
+            </a>
+            <button class="botao-pesquisa">
+              <img src="{% static 'images/pesquisa-icon.png' %}" height="20" alt="Pesquisar">
+            </button>
+          </div>
+
+          <div class="toggle_btn"><i class="fa-solid fa-bars" style="color: #24ad46;"></i></div>
+          </navbar>
+      </nav>
+
+      <div class="dropdown_menu">
+          <li class="drop_menu"><a href="{% url 'about' %}">SOBRE</a></li>
+          <li class="drop_menu"><a href="{% url 'projetos' %}">PROJETOS</a></li>
+          <li class="drop_menu"><a href="{% url 'cultura_maker' %}">CULTURA MAKER</a></li> 
+          <li class="drop_menu"><a href="{% url 'noticias' %}">NOTÍCIAS</a></li>
+          <li class="drop_menu"><a href="{% url 'artigos' %}">ARTIGOS</a></li>
+      </div>
+  </div>
+</header>
+
+<!-- Script para controle do menu mobile em telas menores -->
+<script src="{% static 'js/navbar.js' %}"></script>
