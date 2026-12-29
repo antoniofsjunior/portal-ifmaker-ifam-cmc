@@ -19,7 +19,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <title>IFMaker: Detalhes do Projeto</title>
+    <title>IFMaker: {{ projeto.titulo }}</title>
 </head>
 <body>
 
@@ -66,41 +66,55 @@
     <div class="projeto_descricao">
         <div class="titulo-descricao-div">
             <div class="titulo-descricao">
-                <h2 class="titles titulo_projeto">NOME DO PROJETO</h2>
+                <h2 class="titles titulo_projeto">{{ projeto.titulo|upper }}</h2>
             </div>
-            <div class="subtitulo_projeto">
-                <p class="subtitulo_p"><i class="subtitulo">Descrição breve ou subtítulo resumo das atividades do projeto.</i></p>
-            </div>
+            {% if projeto.subtitulo %}
+                <div class="subtitulo_projeto">
+                    <p class="subtitulo_p"><i class="subtitulo">{{ projeto.subtitulo }}</i></p>
+                </div>
+            {% endif %}
         </div>
         
         <div class="projeto-content">
             <div class="projeto-descricao">
-                <img class="projeto-imagem" src="{% static 'images/jardim-sensorial.png' %}" alt="Imagem do Projeto">
+                {% if projeto.imagem_capa %}
+                    <img class="projeto-imagem" src="{{ projeto.imagem_capa.url }}" alt="{{ projeto.titulo }}">
+                {% else %}
+                    <img class="projeto-imagem" src="{% static 'images/logo.png' %}" alt="{{ projeto.titulo }}">
+                {% endif %}
                 <div class="projeto-imagem-background"></div>
             </div>
 
             <div class="projeto-descricao-content">
-                <h3 class="titles titulo-projeto">O QUE É O <span class="highlight">PROJETO</span>?</h3>
-                <p class="projeto-texto">Descrição detalhada sobre os objetivos, metas e metodologia aplicada na execução deste projeto dentro do laboratório IFMaker.</p>
+                <h3 class="titles titulo-projeto">O QUE É O <span class="highlight">{{ projeto.titulo|upper }}</span>?</h3>
+                <p class="projeto-texto">{{ projeto.descricao_completa|linebreaksbr }}</p>
             </div>
         </div>
 
         <div class="projeto-content-mobile">
             <div class="projeto-descricao-mobile">
-                <img class="projeto-imagem-mobile" src="{% static 'images/jardim-sensorial-mobile.png' %}" alt="Imagem do Projeto Mobile">
+                {% if projeto.imagem_capa %}
+                    <img class="projeto-imagem-mobile" src="{{ projeto.imagem_capa.url }}" alt="{{ projeto.titulo }}">
+                {% else %}
+                    <img class="projeto-imagem-mobile" src="{% static 'images/logo.png' %}" alt="{{ projeto.titulo }}">
+                {% endif %}
                 <div class="projeto-imagem-background-mobile"></div>
             </div>
         </div>
 
-        <div class="projeto-resultados-esperados">
-            <h3 class="titles resultados-titulo">RESULTADOS <span class="highlight">ESPERADOS</span></h3>
-            <p class="resultado-texto">Descrição dos impactos pretendidos para a comunidade acadêmica e externa através da conclusão deste projeto.</p>
-        </div>
+        {% if projeto.resultados_esperados %}
+            <div class="projeto-resultados-esperados">
+                <h3 class="titles resultados-titulo">RESULTADOS <span class="highlight">ESPERADOS</span></h3>
+                <p class="resultado-texto">{{ projeto.resultados_esperados|linebreaksbr }}</p>
+            </div>
+        {% endif %}
 
-        <div class="projeto-resultados-alcancados">
-            <h3 class="titles resultados-titulo-alcancado">RESULTADOS <span class="highlight">ALCANÇADOS</span></h3>
-            <p class="resultado-texto-alcancado">Principais entregas, protótipos construídos, artigos publicados e prêmios recebidos no decorrer da execução do projeto.</p>
-        </div>
+        {% if projeto.resultados_alcancados %}
+            <div class="projeto-resultados-alcancados">
+                <h3 class="titles resultados-titulo-alcancado">RESULTADOS <span class="highlight">ALCANÇADOS</span></h3>
+                <p class="resultado-texto-alcancado">{{ projeto.resultados_alcancados|linebreaksbr }}</p>
+            </div>
+        {% endif %}
     </div>
 </section>
 
@@ -108,63 +122,108 @@
 <section>
     <div class="equipe-projeto">
         <div class="equipe-titulo">
-            <h2 class="titles equipe-titulo-h2">EQUIPE DO <span class="highlight-bold">PROJETO</span></h2>
+            <h2 class="titles equipe-titulo-h2">EQUIPE DO <span class="highlight-bold">{{ projeto.titulo|upper }}</span></h2>
             <hr class="reta-horizontal-grande">
         </div>
 
-        <div class="equipe-coordenadores">
-            <div class="coordenadores-titulo">
-                <h3 class="titles coordenadores-titulo-h3"><i>INTEGRANTES</i></h3>
-            </div>
-            <div class="grid-item">
-                <img src="{% static 'images/kid-jason-doe.png' %}" class="item-imagem" alt="Membro da Equipe">
-                <div class="item-text">
-                    <h3 class="titles equipe-membro-nome">JASON DOE</h3>
-                    <p class="equipe-ocupacao">Coordenador do Projeto</p>
+        {% if projeto.coordenador %}
+            <div class="equipe-coordenadores">
+                <div class="coordenadores-titulo">
+                    <h3 class="titles coordenadores-titulo-h3"><i>COORDENADOR</i></h3>
+                </div>
+                <div class="grid-item">
+                    {% if projeto.coordenador.foto %}
+                        <img src="{{ projeto.coordenador.foto.url }}" class="item-imagem" alt="{{ projeto.coordenador.nome }}">
+                    {% else %}
+                        <img src="{% static 'images/logo.png' %}" class="item-imagem" alt="{{ projeto.coordenador.nome }}">
+                    {% endif %}
+                    <div class="item-text">
+                        <h3 class="titles equipe-membro-nome">{{ projeto.coordenador.nome }}</h3>
+                        <p class="equipe-ocupacao">{{ projeto.coordenador.get_titulacao_display }} — Coordenador(a)</p>
+                    </div>
                 </div>
             </div>
-        </div>
+        {% endif %}
+
+        {% if projeto.servidores_participantes.all %}
+            <div class="equipe-coordenadores">
+                <div class="coordenadores-titulo">
+                    <h3 class="titles coordenadores-titulo-h3"><i>SERVIDORES PARTICIPANTES</i></h3>
+                </div>
+                {% for servidor in projeto.servidores_participantes.all %}
+                    <div class="grid-item">
+                        {% if servidor.foto %}
+                            <img src="{{ servidor.foto.url }}" class="item-imagem" alt="{{ servidor.nome }}">
+                        {% else %}
+                            <img src="{% static 'images/logo.png' %}" class="item-imagem" alt="{{ servidor.nome }}">
+                        {% endif %}
+                        <div class="item-text">
+                            <h3 class="titles equipe-membro-nome">{{ servidor.nome }}</h3>
+                            <p class="equipe-ocupacao">{{ servidor.get_titulacao_display }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if projeto.alunos_participantes.all %}
+            <div class="equipe-coordenadores">
+                <div class="coordenadores-titulo">
+                    <h3 class="titles coordenadores-titulo-h3"><i>ALUNOS PARTICIPANTES</i></h3>
+                </div>
+                {% for aluno in projeto.alunos_participantes.all %}
+                    <div class="grid-item">
+                        {% if aluno.foto %}
+                            <img src="{{ aluno.foto.url }}" class="item-imagem" alt="{{ aluno.nome }}">
+                        {% else %}
+                            <img src="{% static 'images/logo.png' %}" class="item-imagem" alt="{{ aluno.nome }}">
+                        {% endif %}
+                        <div class="item-text">
+                            <h3 class="titles equipe-membro-nome">{{ aluno.nome }}</h3>
+                            {% if aluno.curso %}
+                                <p class="equipe-ocupacao">{{ aluno.curso.nome }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
     </div>
 </section>
 
-<!-- GALERIA DE FOTOS -->
-<section>
-    <div class="projeto-galeria">
-        <div class="equipe-titulo">
-            <h2 class="titles galeria-titulo-h2">GALERIA DO <span class="highlight-bold">PROJETO</span></h2>
-            <hr class="reta-horizontal-grande">
-        </div>
-        <div class="grid-galeria">
-            <div><img src="{% static 'images/galeria-card-jardim-sensorial.png' %}" alt="Galeria 1" class="galeria-photo"></div>
-            <div><img src="{% static 'images/galeria-cultura-maker-cm-img.png' %}" alt="Galeria 2" class="galeria-photo"></div>
-            <div><img src="{% static 'images/galeria-jardim-sensorial.png' %}" alt="Galeria 3" class="galeria-photo"></div>
-        </div>
-    </div>
-</section>
-
-<!-- EQUIPAMENTOS -->
+<!-- EQUIPAMENTOS UTILIZADOS -->
+{% if projeto.equipamentos.all %}
 <section>
     <div class="equipamentos">
         <hr class="reta-horizontal-grande">
         <div class="equipamentos-titulo">
-            <h2 class="equipamentos-h2">NOSSO EQUIPAMENTO</h2>
+            <h2 class="equipamentos-h2">EQUIPAMENTOS UTILIZADOS</h2>
             <p><i class="equipamentos-subtitulo">Equipamentos utilizados durante a produção do projeto</i></p>
         </div>
         <div class="equipamento-grid">
-            <div class="card equipamento-card">
-                <div class="equipamneto-card-content">
-                    <div class="equipamentos-img-div">
-                        <img class="equipamentos-img" src="{% static 'images/equipamento/equipamento-impressora-3d.png' %}" alt="Impressora 3D">
-                    </div>
-                    <div class="equipamento-card-texto">
-                        <h4 class="equipamento-card-titulo">Impressora 3D</h4>
-                        <p class="equipamento-card-descricao">4 unidades</p>
+            {% for eq in projeto.equipamentos.all %}
+                <div class="card equipamento-card">
+                    <div class="equipamneto-card-content">
+                        <div class="equipamentos-img-div">
+                            {% if eq.imagem %}
+                                <img class="equipamentos-img" src="{{ eq.imagem.url }}" alt="{{ eq.nome }}">
+                            {% else %}
+                                <img class="equipamentos-img" src="{% static 'images/logo.png' %}" alt="{{ eq.nome }}">
+                            {% endif %}
+                        </div>
+                        <div class="equipamento-card-texto">
+                            <h4 class="equipamento-card-titulo">{{ eq.nome }}</h4>
+                            {% if eq.quantidade %}
+                                <p class="equipamento-card-descricao">{{ eq.quantidade }}</p>
+                            {% endif %}
+                        </div>
                     </div>
                 </div>
-            </div>
+            {% endfor %}
         </div>
     </div>
 </section>
+{% endif %}
 
 <!-- RODAPÉ -->
 <footer class="footer_rodape">

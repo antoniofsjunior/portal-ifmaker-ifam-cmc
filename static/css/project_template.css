@@ -58,12 +58,14 @@ nav ul li a:hover {
 
 .projeto_descricao{
     padding-top: 15%;
+    color: #212529;
 }
 
 .titulo_projeto {
     text-align: center;
     margin-left: auto;
     margin-right: auto;
+    color: #1f2937 !important;
 }
 
 .subtitulo_projeto{
@@ -75,16 +77,15 @@ nav ul li a:hover {
 .subtitulo_p{
     padding-top: 2%;
     text-align: center;
-    width: 60%;
+    width: 80%;
     margin-right: auto;
     margin-left: auto;
-
 }
 
 .subtitulo{
     padding-top: 2%;
     width: 60%;
-    color: #7B7B7B;
+    color: #555555 !important;
     text-align: center;
     font-family: "Arimo";
     letter-spacing: 0.5px;
@@ -112,10 +113,6 @@ nav ul li a:hover {
     display: inline-flex;
 }
 
-.subtitulo_p{
-    width: 80%;
-}
-
 .projeto-descricao{
     padding-top: 25px;
     padding-bottom: 35px;
@@ -141,7 +138,7 @@ nav ul li a:hover {
 }
 
 .highlight{
-    color: #2A9B39;
+    color: #2A9B39 !important;
 }
 
 .projeto-descricao-content{
@@ -149,15 +146,26 @@ nav ul li a:hover {
     margin-left: 60px;
 }
 
+.titulo-projeto{
+    color: #1f2937 !important;
+}
+
 .projeto-texto{
     width: 530px;
+    color: #333333 !important;
 }
 
 .projeto-resultados-esperados{
     margin-left: 85px;
 }
+
+.resultados-titulo{
+    color: #1f2937 !important;
+}
+
 .resultado-texto{
     width: 580px;
+    color: #333333 !important;
 }
 
 .projeto-resultados-alcancados{
@@ -167,22 +175,26 @@ nav ul li a:hover {
 .resultados-titulo-alcancado{
     text-align: right;
     margin-right: 75px;
+    color: #1f2937 !important;
 }
+
 .resultado-texto-alcancado{
     text-align: right;
     width: 580px;
     margin-left: 52%;
+    color: #333333 !important;
 }
 
 /*Equipe do Projeto*/
 
 .equipe-projeto{
     margin-bottom: 10%;
+    color: #212529;
 }
 
 .highlight-bold{
     font-weight: bold;
-    color: #61AD6B;
+    color: #61AD6B !important;
 }
 
 .underline{
@@ -190,7 +202,6 @@ nav ul li a:hover {
     border-style: solid;
     border-color:#61AD6B;
     border-width: 0.8px;
-
 }
 
 .grid{
@@ -219,11 +230,13 @@ nav ul li a:hover {
     font-family: "Arimo", sans-serif;
     font-weight: bold;
     font-size: 20px;
+    color: #1f2937 !important;
 }
 
 .equipe-ocupacao{
     font-weight: 400;
     font-size: 16px;
+    color: #333333 !important;
 }
 
 .reta-horizontal-pequena-euipamento{
@@ -238,68 +251,68 @@ nav ul li a:hover {
     border-color:#61AD6B;
 }
 
-        /*Título: Equipe*/
-        .equipe-titulo{
-            white-space: nowrap;
-            overflow-x: auto;
-            width: 100%;
-            margin-top: 70px;
-        }
+/*Título: Equipe*/
+.equipe-titulo{
+    white-space: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    margin-top: 70px;
+}
 
-        .equipe-titulo-h2{
-            display: inline-block;
-            margin-left: 3%;
-        }
+.equipe-titulo-h2{
+    display: inline-block;
+    margin-left: 3%;
+    color: #1f2937 !important;
+}
 
-        .reta-horizontal-grande{
-            display: iblock;
-            margin-top: 0.4em;
-            margin-bottom: 0.5em;
-            opacity: 100%;
-            width: 100%;
-            margin-left: 0px;
-            margin-right: 0px;
-            border-style: solid;
-            border-width: 1px;
-            border-color:#61AD6B;
+.reta-horizontal-grande{
+    display: block;
+    margin-top: 0.4em;
+    margin-bottom: 0.5em;
+    opacity: 100%;
+    width: 100%;
+    margin-left: 0px;
+    margin-right: 0px;
+    border-style: solid;
+    border-width: 1px;
+    border-color:#61AD6B;
+}
 
-        }
+/*Título: Coordenadores/Estudantes*/
 
-        /*Título: Coordenadores/Estudantes*/
+.equipe-coordenadores{
+    margin-top: 60px;
+    margin-left: 60px;
+}
 
-        .equipe-coordenadores{
-            margin-top: 60px;
-            margin-left: 60px;
-        }
+.coordenadores-titulo-h3{
+    color: #555555 !important;
+    font-size: 22px;
+    opacity: 85%;
+    margin-left: 2px;
+}
 
-        .coordenadores-titulo-h3{
-            color: #7B7B7B;
-            font-size: 22px;
-            opacity: 70%;
-            margin-left: 2px;
-        }
+.underline-coordenadores{
+    width: 17.2%;
+    margin-top: -3px;
+}
 
-        .underline-coordenadores{
-            width: 17.2%;
-            margin-top: -3px;
-        }
+.equipe-estudantes{
+    margin-top: 60px;
+    margin-left: 60px;
+}
 
-        .equipe-estudantes{
-            margin-top: 60px;
-            margin-left: 60px;
-        }
+.estudantes-titulo-h3{
+    color: #555555 !important;
+    font-size: 22px;
+    opacity: 85%;
+    margin-left: 4px;
+}
 
-        .estudantes-titulo-h3{
-            color: #7B7B7B;
-            font-size: 22px;
-            opacity: 70%;
-            margin-left: 4px;
-        }
-
-        .underline-estudantes{
-            width: 13%;
-            margin-top: -3px;
-        }
+.underline-estudantes{
+    width: 13%;
+    margin-top: -3px;
+}
 
 /*Galeria do Projeto*/
 
@@ -327,7 +340,6 @@ nav ul li a:hover {
     border-style: solid;
     border-width: 1.9px;
     border-color:#61AD6B;
-
 }
 
 .galeria-photo{
@@ -419,7 +431,6 @@ nav ul li a:hover {
     font-family: "Cabin", sans-serif;
 }
 
-
 .equipamentos-img-div{
     margin-left: 0%;
 }
@@ -454,12 +465,10 @@ footer li{
     width: 31%;
     padding: 3%;
     float: left;
-    
 }
 .twitter-timeline {
     margin-left: 60px;
     margin-bottom: 100px;
-
 }
 footer .wrapper::after{
     clear: both;
@@ -478,7 +487,6 @@ footer .wrapper::after{
 .company-footer .footer-list a{
     font-size: 25px;   
     padding: 0 2px;
-    
 }
 .footer-list li{
     margin-bottom: 1px;
@@ -551,7 +559,6 @@ footer .wrapper::after{
         height: 30px;
         font-size: 12px;
         font-family: "Inter", sans-serif;
-
     }
 
     .btns{
@@ -562,8 +569,6 @@ footer .wrapper::after{
 /*Título e Descrição*/
 
 @media (max-width:900px){
-
-    
     .titulo_projeto {
         width: 100%;
         margin-top: 30%;
@@ -619,8 +624,7 @@ footer .wrapper::after{
         margin: auto;
         text-align: center;
         width: 100%;
-        color: #7B7B7B;
-        text-align: center;
+        color: #555555 !important;
         font-family: "Arimo";
         letter-spacing: 0.5px;
         font-weight: 350;
@@ -650,7 +654,7 @@ footer .wrapper::after{
     }
     
     .highlight{
-        color: #2A9B39;
+        color: #2A9B39 !important;
     }
     
     .projeto-descricao-content{
@@ -718,7 +722,7 @@ footer .wrapper::after{
     
     .highlight-bold{
         font-weight: bold;
-        color: #61AD6B;
+        color: #61AD6B !important;
     }
     
     .underline{
@@ -726,7 +730,6 @@ footer .wrapper::after{
         border-style: solid;
         border-color:#61AD6B;
         border-width: 0.8px;
-    
     }
 
     .reta-horizontal-grande{
@@ -778,85 +781,81 @@ footer .wrapper::after{
         text-align: center;
     }
     
-            /*Título: Equipe*/
-            .equipe-titulo{
-                white-space: nowrap;
-                overflow-x: auto;
-                width: 100%;
-                margin-top: 70px;
-                font-size: 15px;
-            }
+    /*Título: Equipe*/
+    .equipe-titulo{
+        white-space: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        margin-top: 70px;
+        font-size: 15px;
+    }
 
-    
-            .equipe-titulo-h2{
-                display: inline-block;
-                margin-left: 5%;
-                font-size: 25px;
-            }
-    
-            .reta-horizontal-grande{
-                display: block;
-                margin-top: 0.4em;
-                margin-bottom: 0.5em;
-                opacity: 100%;
-                width: 100%;
-                margin-left: 0;
-                margin-right: 0;
-                border-style: solid;
-                border-width: 1.9px;
-                border-color:#61AD6B;
-    
-            }
-    
-            /*Título: Coordenadores/Estudantes*/
-    
-            .equipe-coordenadores{
-                margin-top: 60px;
-                margin-left: 20px;
-            }
+    .equipe-titulo-h2{
+        display: inline-block;
+        margin-left: 5%;
+        font-size: 25px;
+    }
 
-            .coordenadores-titulo{
-                border-bottom: 2px solid #2A9B39;
-                width: fit-content;
-                opacity: 90%;
-            }
-    
-            .coordenadores-titulo-h3{
-                color: #525252;
-                font-size: 18px;
-                opacity: 70%;
-                font-family: "Cabin", sans-serif;
-                margin-left: 2px;
-                margin-top: -5%;
-            }
-    
-            .underline-coordenadores{
-                width: 40%;
-                margin-top: -3px;
-            }
-    
-            .equipe-estudantes{
-                margin-top: 60px;
-                margin-left: 20px;
-            }
+    .reta-horizontal-grande{
+        display: block;
+        margin-top: 0.4em;
+        margin-bottom: 0.5em;
+        opacity: 100%;
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+        border-style: solid;
+        border-width: 1.9px;
+        border-color:#61AD6B;
+    }
 
-            .estudantes-titulo{
-                border-bottom: 2px solid #2A9B39;
-                width: fit-content;
-                opacity: 90%;
-            }
-    
-            .estudantes-titulo-h3{
-                color: #7B7B7B;
-                font-size: 18px;
-                opacity: 70%;
-                margin-left: 4px;
-            }
+    /*Título: Coordenadores/Estudantes*/
 
+    .equipe-coordenadores{
+        margin-top: 60px;
+        margin-left: 20px;
+    }
+
+    .coordenadores-titulo{
+        border-bottom: 2px solid #2A9B39;
+        width: fit-content;
+        opacity: 90%;
+    }
+
+    .coordenadores-titulo-h3{
+        color: #525252 !important;
+        font-size: 18px;
+        opacity: 85%;
+        font-family: "Cabin", sans-serif;
+        margin-left: 2px;
+        margin-top: -5%;
+    }
+
+    .underline-coordenadores{
+        width: 40%;
+        margin-top: -3px;
+    }
+
+    .equipe-estudantes{
+        margin-top: 60px;
+        margin-left: 20px;
+    }
+
+    .estudantes-titulo{
+        border-bottom: 2px solid #2A9B39;
+        width: fit-content;
+        opacity: 90%;
+    }
+
+    .estudantes-titulo-h3{
+        color: #555555 !important;
+        font-size: 18px;
+        opacity: 85%;
+        margin-left: 4px;
+    }
 }
 
 @media (max-width:900px){
-
     .galeria-titulo-h2{
         color: black;
         font-size: 20px;
@@ -896,7 +895,6 @@ footer .wrapper::after{
         border-style: solid;
         border-width: 1.9px;
         border-color:#61AD6B;
-    
     }
 
     .reta-horizontal-pequena-euipamento{
@@ -915,11 +913,9 @@ footer .wrapper::after{
         text-align: center;
         margin-bottom: 10%;
     }
-
 }
 
 @media (max-width:900px){
-
     .equipamentos-titulo{
         display: flex;
         flex-direction: column;
@@ -933,7 +929,6 @@ footer .wrapper::after{
         font-size: 12px;
         text-align: center;
         font-weight: 400;
-        text-align: center;
         letter-spacing: 1px;
         padding-bottom: 20px;
         margin-top: -2%;
@@ -996,114 +991,106 @@ footer .wrapper::after{
         font-family: "Cabin", sans-serif;
     }
     
-    
     .equipamentos-img-div{
         margin-left: 0%;
-    }}
-
-
-    /*Rodapé*/
-
-    @media (max-width:900px){
-
-
-        footer{
-            background-color: #ECECEC;
-            padding-top: 2em;
-            padding-bottom: 40px;
-            margin-top: 10%;
-            border-top: 5px solid #2A9B39;
-            font-family: "Inter", sans-serif;
-            display: block;
-        }
-
-        .wrapper{
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .footer-logo{
-            height: 40px;
-        }
-
-        .footer-p{
-            font-size: 15px;
-            width: 100%;
-        }
-
-        footer h2, footer p, footer a{
-            color: #000;   
-        }
-        footer h2{
-            font-weight: 500;
-            font-size: 25px;
-        }
-        footer a{
-            text-decoration: none;
-        }
-        footer ul{
-            padding: 0;
-        }
-        footer li{
-            list-style: none;
-        }
-        .footer-box{
-    
-            width: 100%;
-            padding: 3%;
-            float: left;
-            
-        }
-        .twitter-timeline {
-            margin-left: 60px;
-            margin-bottom: 100px;
-        
-        }
-        footer .wrapper::after{
-            clear: both;
-            content: "";
-            display: block;
-        }
-        .company-footer{
-            width: 100%;
-        }
-        .company-footer h2{
-            margin-top: 20px;
-        }
-        .company-footer h2, .company-footer p{
-            margin-bottom: 20px;
-        }
-        .company-footer .footer-list a{
-            font-size: 25px;   
-            padding: 0 2px;
-            
-        }
-        .footer-list li{
-            margin-bottom: 1px;
-        }
-        .footer-list a{
-            transition: 0.5s;
-        }
-        .footer-list a:hover{
-            color: #2A9B39;
-        }
-        .footer-list li::after{
-            clear: both;
-            content: "";
-            display: block;
-        }
-        .menu-footer{
-            width: 80%;
-            margin-left: 100px;
-        }
-        .footer-bottom{
-            border-top: 1px solid #000;
-        }
-        .footer-bottom p{
-            font-size: 14px;
-            font-weight: 600;
-            margin-top: 30px;
-        }
-
     }
+}
+
+/*Rodapé*/
+
+@media (max-width:900px){
+    footer{
+        background-color: #ECECEC;
+        padding-top: 2em;
+        padding-bottom: 40px;
+        margin-top: 10%;
+        border-top: 5px solid #2A9B39;
+        font-family: "Inter", sans-serif;
+        display: block;
+    }
+
+    .wrapper{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-logo{
+        height: 40px;
+    }
+
+    .footer-p{
+        font-size: 15px;
+        width: 100%;
+    }
+
+    footer h2, footer p, footer a{
+        color: #000;   
+    }
+    footer h2{
+        font-weight: 500;
+        font-size: 25px;
+    }
+    footer a{
+        text-decoration: none;
+    }
+    footer ul{
+        padding: 0;
+    }
+    footer li{
+        list-style: none;
+    }
+    .footer-box{
+        width: 100%;
+        padding: 3%;
+        float: left;
+    }
+    .twitter-timeline {
+        margin-left: 60px;
+        margin-bottom: 100px;
+    }
+    footer .wrapper::after{
+        clear: both;
+        content: "";
+        display: block;
+    }
+    .company-footer{
+        width: 100%;
+    }
+    .company-footer h2{
+        margin-top: 20px;
+    }
+    .company-footer h2, .company-footer p{
+        margin-bottom: 20px;
+    }
+    .company-footer .footer-list a{
+        font-size: 25px;   
+        padding: 0 2px;
+    }
+    .footer-list li{
+        margin-bottom: 1px;
+    }
+    .footer-list a{
+        transition: 0.5s;
+    }
+    .footer-list a:hover{
+        color: #2A9B39;
+    }
+    .footer-list li::after{
+        clear: both;
+        content: "";
+        display: block;
+    }
+    .menu-footer{
+        width: 80%;
+        margin-left: 100px;
+    }
+    .footer-bottom{
+        border-top: 1px solid #000;
+    }
+    .footer-bottom p{
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 30px;
+    }
+}
