@@ -62,13 +62,13 @@
 <!-- TÍTULO DA PÁGINA -->
 <section class="title">
     <div class="header">
-        <img id="img_cultura" style="margin-left: 0%;" src="{% static 'images/capa(hq).jpg' %}" height="390" alt="Capa Projetos">
+        <img id="img_cultura" src="{% static 'images/capa(hq).jpg' %}" alt="Capa Projetos">
         <h2 id="cultura-maker-titulo" style="color: white" class="titles titulo-header">PROJETOS</h2>
     </div>
 </section>
 
 <!-- GRADE DE PROJETOS (DINÂMICA) -->
-<section class="main-text container my-5">
+<section class="main-text container mt-0 mb-5">
     <div class="grid-projetos center">
         {% for projeto in projetos %}
             <div class="card-component">
