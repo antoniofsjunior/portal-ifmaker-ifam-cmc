@@ -2,13 +2,14 @@ import shutil
 from pathlib import Path
 from django.conf import settings
 from django.core.management.base import BaseCommand
-from core.models import Projeto
+from core.models import Iniciativa
 
 
-PROJETOS_ESTATICOS = [
+INICIATIVAS_ESTATICAS = [
     {
         "titulo": "Portal IFMaker",
         "slug": "portal-ifmaker",
+        "tipo": "PROJ_PESQUISA",
         "subtitulo": "Um portal para aprender fazendo.",
         "imagem_origem": "images/imagens-proj/portalifmaker/capasite-teste.png",
         "descricao_completa": (
@@ -29,6 +30,7 @@ PROJETOS_ESTATICOS = [
     {
         "titulo": "MakerMática",
         "slug": "makermatica",
+        "tipo": "PROJ_ENSINO",
         "subtitulo": "Construção de objetos manipuláveis para o ensino de matemática.",
         "imagem_origem": "images/imagens-proj/makermatica/capa-makermatica2.jpg",
         "descricao_completa": (
@@ -50,6 +52,7 @@ PROJETOS_ESTATICOS = [
     {
         "titulo": "Clube do Jardim Sensorial",
         "slug": "clube-do-jardim-sensorial",
+        "tipo": "PROJ_EXTENSAO",
         "subtitulo": "Educação ambiental, saúde e qualidade de vida.",
         "imagem_origem": "images/imagens-proj/jardimsens/capacard-jardim2.jpeg",
         "descricao_completa": (
@@ -71,6 +74,7 @@ PROJETOS_ESTATICOS = [
     {
         "titulo": "Tons da Terra",
         "slug": "tons-da-terra",
+        "tipo": "PROJ_PESQUISA",
         "subtitulo": "Tintas ecológicas e pigmentos naturais.",
         "imagem_origem": "images/imagens-proj/tonsdaterra/capatons3.jpg",
         "descricao_completa": (
@@ -92,27 +96,28 @@ PROJETOS_ESTATICOS = [
 
 
 class Command(BaseCommand):
-    help = "Importa os projetos estáticos para o banco de dados SQLite."
+    help = "Importa as iniciativas estáticas para o banco de dados SQLite."
 
     def handle(self, *args, **options):
         base_dir = Path(settings.BASE_DIR)
-        media_capas_dir = Path(settings.MEDIA_ROOT) / "projetos" / "capas"
+        media_capas_dir = Path(settings.MEDIA_ROOT) / "iniciativas" / "capas"
         media_capas_dir.mkdir(parents=True, exist_ok=True)
 
-        for item in PROJETOS_ESTATICOS:
+        for item in INICIATIVAS_ESTATICAS:
             origem = base_dir / "static" / item["imagem_origem"]
             nome_arquivo = origem.name
-            caminho_relativo = f"projetos/capas/{nome_arquivo}"
+            caminho_relativo = f"iniciativas/capas/{nome_arquivo}"
 
             if origem.exists():
                 shutil.copy2(origem, media_capas_dir / nome_arquivo)
             else:
                 self.stdout.write(self.style.WARNING(f"Imagem não encontrada: {origem}"))
 
-            projeto, criado = Projeto.objects.update_or_create(
+            iniciativa, criada = Iniciativa.objects.update_or_create(
                 slug=item["slug"],
                 defaults={
                     "titulo": item["titulo"],
+                    "tipo": item["tipo"],
                     "subtitulo": item["subtitulo"],
                     "imagem_capa": caminho_relativo,
                     "descricao_completa": item["descricao_completa"],
@@ -121,5 +126,5 @@ class Command(BaseCommand):
                 },
             )
 
-            status = "criado" if criado else "atualizado"
-            self.stdout.write(self.style.SUCCESS(f"Projeto '{projeto.titulo}' {status} com sucesso."))
+            status = "criada" if criada else "atualizada"
+            self.stdout.write(self.style.SUCCESS(f"Iniciativa '{iniciativa.titulo}' {status} com sucesso."))

@@ -1,12 +1,12 @@
 from django.shortcuts import render, get_object_or_404
-from .models import Projeto, Equipamento, Servidor, Evento
+from .models import Iniciativa, Equipamento, Servidor, Evento
 
 
 def home(request):
-    projetos_destaque = Projeto.objects.all()[:6]
+    iniciativas_destaque = Iniciativa.objects.all()[:6]
     eventos = Evento.objects.all()[:3]
     return render(request, 'index.html', {
-        'projetos': projetos_destaque,
+        'projetos': iniciativas_destaque,
         'eventos': eventos,
     })
 
@@ -23,16 +23,16 @@ def about(request):
 
 
 def projetos(request):
-    todos_projetos = Projeto.objects.all().order_by('-id')
+    todas_iniciativas = Iniciativa.objects.all().order_by('-id')
     return render(request, 'projetos.html', {
-        'projetos': todos_projetos,
+        'projetos': todas_iniciativas,
     })
 
 
 def projeto_detalhe(request, slug):
-    projeto = get_object_or_404(Projeto, slug=slug)
+    iniciativa = get_object_or_404(Iniciativa, slug=slug)
     return render(request, 'project_template.html', {
-        'projeto': projeto,
+        'projeto': iniciativa,
     })
 
 
