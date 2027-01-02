@@ -33,7 +33,7 @@
 
           <ul class="links">
               <li><a href="{% url 'about' %}">SOBRE</a></li>
-              <li><a href="{% url 'projetos' %}">PROJETOS</a></li>
+              <li><a href="{% url 'iniciativas' %}">INICIATIVAS</a></li>
               <li><a href="{% url 'cultura_maker' %}">CULTURA MAKER</a></li>
               <li><a href="{% url 'noticias' %}">NOTÍCIAS</a></li>
               <li><a href="{% url 'artigos' %}">ARTIGOS</a></li>
@@ -50,7 +50,7 @@
 
       <div class="dropdown_menu">
           <li class="drop_menu"><a href="{% url 'about' %}">SOBRE</a></li>
-          <li class="drop_menu"><a href="{% url 'projetos' %}">PROJETOS</a></li>
+          <li class="drop_menu"><a href="{% url 'iniciativas' %}">INICIATIVAS</a></li>
           <li class="drop_menu"><a href="{% url 'cultura_maker' %}">CULTURA MAKER</a></li> 
           <li class="drop_menu"><a href="{% url 'noticias' %}">NOTÍCIAS</a></li>
           <li class="drop_menu"><a href="{% url 'artigos' %}">ARTIGOS</a></li>
@@ -118,71 +118,47 @@
         </div>
     </section>
 
-    <!-- SEGMENTO PROJETOS -->
+    <!-- SEGMENTO INICIATIVAS (DINÂMICO) -->
     <br><br><br>
 
     <section>
         <div class="projetos">
 
-            <h3 id="cultura-maker-p1-titulo">PROJETOS</h3>
-            <p class="projetos-texto">O laboratório IFMaker possui variados projetos, percorrendo em áreas como informática, química e mecânica.</p>
+            <h3 id="cultura-maker-p1-titulo">INICIATIVAS</h3>
+            <p class="projetos-texto">O laboratório IFMaker promove projetos, cursos, oficinas e atividades em diversas áreas como informática, química e mecânica.</p>
 
             <div class="container swiper">
                 <div class="slide-container">
                   <div class="card-wrapper swiper-wrapper">
-
-                    <a href="{% url 'projetos' %}">
-                    <div class="card swiper-slide">
-                      <div class="image-box">
-                        <img src="{% static 'images/imagens-proj/portalifmaker/capasite-teste.png' %}" alt="Portal IFMaker" />
-                      </div>
-                      <div class="profile-details">
-                        <div class="name-job">
-                          <h3 class="name">Portal IFMaker</h3>
+                    {% for iniciativa in iniciativas %}
+                      <a href="{% url 'iniciativa_detalhe' iniciativa.slug %}">
+                        <div class="card swiper-slide">
+                          <div class="image-box">
+                            {% if iniciativa.imagem_capa %}
+                              <img src="{{ iniciativa.imagem_capa.url }}" alt="{{ iniciativa.titulo }}" />
+                            {% else %}
+                              <img src="{% static 'images/testelogo.png' %}" alt="{{ iniciativa.titulo }}" />
+                            {% endif %}
+                          </div>
+                          <div class="profile-details">
+                            <div class="name-job">
+                              <h3 class="name">{{ iniciativa.titulo }}</h3>
+                              <small class="text-muted">
+                                {{ iniciativa.get_tipo_display }}{% if iniciativa.periodo %} • {{ iniciativa.periodo }}{% endif %}
+                              </small>
+                            </div>
+                          </div>
+                        </div>
+                      </a>
+                    {% empty %}
+                      <div class="card swiper-slide">
+                        <div class="profile-details">
+                          <div class="name-job">
+                            <h3 class="name">Nenhuma iniciativa cadastrada ainda.</h3>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    </a>
-
-                    <a href="{% url 'projetos' %}">
-                    <div class="card swiper-slide">
-                      <div class="image-box">
-                        <img src="{% static 'images/imagens-proj/makermatica/capa-makermatica2.jpg' %}" alt="MakerMática" />
-                      </div>
-                      <div class="profile-details">
-                        <div class="name-job">
-                          <h3 class="name">MakerMática</h3>
-                        </div>
-                      </div>
-                    </div>
-                    </a>
-
-                    <a href="{% url 'projetos' %}">
-                    <div class="card swiper-slide">
-                      <div class="image-box">
-                        <img src="{% static 'images/imagens-proj/jardimsens/capacard-jardim2.jpeg' %}" alt="Clube do Jardim Sensorial" />
-                      </div>
-                      <div class="profile-details">
-                        <div class="name-job">
-                          <h3 class="name"> Clube do Jardim Sensorial</h3>
-                        </div>
-                      </div>
-                    </div> 
-                    </a>
-
-                    <a href="{% url 'projetos' %}">
-                    <div class="card swiper-slide">
-                      <div class="image-box">
-                        <img src="{% static 'images/imagens-proj/tonsdaterra/capatons3.jpg' %}" alt="Tons da Terra" />
-                      </div>
-                      <div class="profile-details">
-                        <div class="name-job">
-                          <h3 class="name">Tons da Terra</h3>
-                        </div>
-                      </div>
-                    </div>
-                    </a>
-
+                    {% endfor %}
                   </div>
                 </div>
                 <div class="swiper-button-next swiper-navBtn"></div>
@@ -232,7 +208,7 @@
     <div class="rodape">
       
       <div class="rodape_logo">
-        <img src="{% static 'images/logo.png' %}" class="logo_footer" alt="Logo Footer">
+        <img src="{% static 'images/testelogo.png' %}" class="logo_footer" alt="Logo Footer">
         <br>
         <p class="rodape_logo_texto">Um espaço voltado à criatividade, ao aprendizado, à inovação e tecnologia no IFAM-CMC.</p>
         <div class="footer_redes">
@@ -255,7 +231,7 @@
           <h3 class="footer_menu_h3">Menu</h3>
           <a class="footer_menu_links" href="{% url 'about' %}">SOBRE</a>
           <a class="footer_menu_links" href="{% url 'cultura_maker' %}">CULTURA MAKER</a>
-          <a class="footer_menu_links" href="{% url 'projetos' %}">PROJETOS</a>
+          <a class="footer_menu_links" href="{% url 'iniciativas' %}">INICIATIVAS</a>
           <a class="footer_menu_links_inativos" href="{% url 'noticias' %}">NOTÍCIAS</a>
           <a class="footer_menu_links_inativos" href="{% url 'artigos' %}">ARTIGOS</a>
       </div>

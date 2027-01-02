@@ -10,7 +10,7 @@
     
     <!-- Estilos Locais -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-    <link rel="stylesheet" href="{% static 'css/projetos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/iniciativas.css' %}">
     
     <!-- Fontes e CDNs Externas -->
     <link href="https://fonts.googleapis.com/css2?family=Arimo&family=Inter&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">  
@@ -32,7 +32,7 @@
 
               <ul class="links">
                   <li><a href="{% url 'about' %}">SOBRE</a></li>
-                  <li><a href="{% url 'projetos' %}">PROJETOS</a></li>
+                  <li><a href="{% url 'iniciativas' %}">INICIATIVAS</a></li>
                   <li><a href="{% url 'cultura_maker' %}">CULTURA MAKER</a></li>
                   <li><a href="{% url 'noticias' %}">NOTÍCIAS</a></li>
                   <li><a href="{% url 'artigos' %}">ARTIGOS</a></li>
@@ -51,7 +51,7 @@
 
       <div class="dropdown_menu">
           <li class="drop_menu"><a href="{% url 'about' %}">SOBRE</a></li>
-          <li class="drop_menu"><a href="{% url 'projetos' %}">PROJETOS</a></li>
+          <li class="drop_menu"><a href="{% url 'iniciativas' %}">INICIATIVAS</a></li>
           <li class="drop_menu"><a href="{% url 'cultura_maker' %}">CULTURA MAKER</a></li> 
           <li class="drop_menu"><a href="{% url 'noticias' %}">NOTÍCIAS</a></li>
           <li class="drop_menu"><a href="{% url 'artigos' %}">ARTIGOS</a></li>
@@ -63,29 +63,40 @@
 <section class="title">
     <div class="header">
         <img id="img_cultura" src="{% static 'images/capa(hq).jpg' %}" alt="Capa Projetos">
-        <h2 id="cultura-maker-titulo" style="color: white" class="titles titulo-header">PROJETOS</h2>
+        <h2 id="cultura-maker-titulo" style="color: white" class="titles titulo-header">INICIATIVAS</h2>
     </div>
 </section>
 
 <!-- GRADE DE PROJETOS (DINÂMICA) -->
 <section class="main-text container mt-0 mb-5">
     <div class="grid-projetos center">
-        {% for projeto in projetos %}
+        {% for iniciativa in iniciativas %}
             <div class="card-component">
-                <a href="{% url 'projeto_detalhe' projeto.slug %}">
+                <a href="{% url 'iniciativa_detalhe' iniciativa.slug %}">
                     <div class="card border-success">
-                        {% if projeto.imagem_capa %}
-                            <img src="{{ projeto.imagem_capa.url }}" class="card-img-top" alt="{{ projeto.titulo }}">
+                        {% if iniciativa.imagem_capa %}
+                            <img src="{{ iniciativa.imagem_capa.url }}" class="card-img-top" alt="{{ iniciativa.titulo }}">
                         {% else %}
-                            <img src="{% static 'images/logo.png' %}" class="card-img-top" alt="{{ projeto.titulo }}">
+                            <img src="{% static 'images/testelogo.png' %}" class="card-img-top" alt="{{ iniciativa.titulo }}">
                         {% endif %}
                         <div class="card-body cartao-corpo">
-                            <h5 class="card-title card-titulo">{{ projeto.titulo|upper }}</h5>
+                            <div class="mb-2 d-flex flex-wrap gap-1">
+                                <span class="badge bg-success">{{ iniciativa.get_tipo_display }}</span>
+                                {% if iniciativa.periodo %}
+                                    <span class="badge bg-secondary">{{ iniciativa.periodo }}</span>
+                                {% endif %}
+                                {% if iniciativa.evento %}
+                                    <span class="badge bg-light text-dark border">
+                                        {{ iniciativa.evento.sigla|default:iniciativa.evento.nome }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                            <h5 class="card-title card-titulo">{{ iniciativa.titulo|upper }}</h5>
                             <p class="card-text card-texto">
-                                {% if projeto.subtitulo %}
-                                    {{ projeto.subtitulo }}
+                                {% if iniciativa.subtitulo %}
+                                    {{ iniciativa.subtitulo }}
                                 {% else %}
-                                    {{ projeto.descricao_completa|truncatewords:15 }}
+                                    {{ iniciativa.descricao_completa|truncatewords:15 }}
                                 {% endif %}
                             </p>
                             <button class="btn btn-outline-success card-button2">saiba mais</button>
@@ -95,7 +106,7 @@
             </div>
         {% empty %}
             <div class="col-12 text-center my-4">
-                <p class="card-text card-texto">Nenhum projeto cadastrado ainda no painel administrativo.</p>
+                <p class="card-text card-texto">Nenhuma iniciativa cadastrada ainda no painel administrativo.</p>
             </div>
         {% endfor %}
     </div>
@@ -105,7 +116,7 @@
 <footer class="footer_rodape">
     <div class="rodape">
         <div class="rodape_logo">
-            <img src="{% static 'images/logo.png' %}" class="logo_footer" alt="Logo Footer">
+            <img src="{% static 'images/testelogo.png' %}" class="logo_footer" alt="Logo Footer">
             <br>
             <p class="rodape_logo_texto">Um espaço voltado à criatividade, ao aprendizado, à inovação e tecnologia no IFAM-CMC.</p>
             <div class="footer_redes">
@@ -128,7 +139,7 @@
             <h3 class="footer_menu_h3">Menu</h3>
             <a class="footer_menu_links" href="{% url 'about' %}">SOBRE</a>
             <a class="footer_menu_links" href="{% url 'cultura_maker' %}">CULTURA MAKER</a>
-            <a class="footer_menu_links" href="{% url 'projetos' %}">PROJETOS</a>
+            <a class="footer_menu_links" href="{% url 'iniciativas' %}">INICIATIVAS</a>
             <a class="footer_menu_links_inativos" href="{% url 'noticias' %}">NOTÍCIAS</a>
             <a class="footer_menu_links_inativos" href="{% url 'artigos' %}">ARTIGOS</a>
         </div>

@@ -10,8 +10,8 @@ urlpatterns = [
     # Rotas de todas as páginas do Portal IFMaker
     path('', views.home, name='home'),
     path('sobre/', views.about, name='about'),
-    path('projetos/', views.projetos, name='projetos'),
-    path('projetos/<slug:slug>/', views.projeto_detalhe, name='projeto_detalhe'),
+    path('iniciativas/', views.iniciativas, name='iniciativas'),
+    path('iniciativas/<slug:slug>/', views.iniciativa_detalhe, name='iniciativa_detalhe'),
     path('cultura-maker/', views.cultura_maker, name='cultura_maker'),
     path('noticias/', views.noticias, name='noticias'),
     path('artigos/', views.artigos, name='artigos'),
